@@ -1,4 +1,4 @@
-# Hermes Nightly State — 2026-12-05 14:00 UTC
+# Hermes Nightly State — 2026-12-06 14:00 UTC
 
 ## Version
 Hermes Agent v0.22.3+14.g4d04303 (2026.9.24) · stable · local 4d04303818b6
@@ -12,7 +12,7 @@ Update available — run 'hermes update'
 - Count: 171
 
 ## Sessions
-- Count: 409
+- Count: 411
 
 ## Config (secrets redacted)
 model: gpt-5.5
@@ -983,7 +983,7 @@ system_prompt: >-
 ```
 /dev/loop2       99G   55G   39G  59% /
                total        used        free      shared  buff/cache   available
-Mem:            11Gi       3.7Gi       7.2Gi        21Mi       819Mi       7.9Gi
+Mem:            11Gi       3.8Gi       7.1Gi        21Mi       831Mi       7.9Gi
 ```
 
 ## Cron Jobs
@@ -996,28 +996,28 @@ Mem:            11Gi       3.7Gi       7.2Gi        21Mi       819Mi       7.9Gi
     Name:      Founder Approval Alerts
     Schedule:  */5 * * * *
     Repeat:    ∞
-    Next run:  2026-12-05T08:05:00-06:00
+    Next run:  2026-12-06T08:05:00-06:00
     Deliver:   discord:1519226206128439326
     Script:    founder-approval-notify.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-05T08:00:05.828393-06:00  ok
-    Dispatch:  on time (scheduled 2026-12-05T08:00:00-06:00)
-    Execution: completed  496b0fbeb73a4e79a7164ff622eb6261
+    Last run:  2026-12-06T08:00:05.729975-06:00  ok
+    Dispatch:  on time (scheduled 2026-12-06T08:00:00-06:00)
+    Execution: completed  6592da79da2e4976a601f3621b11d097
 
   e6aea6df5792 [active]
     Name:      Production SAM.gov → Base44 Phase 1 Intake
     Schedule:  0 9 * * *
     Repeat:    ∞
-    Next run:  2026-12-05T09:00:00-06:00
+    Next run:  2026-12-06T09:00:00-06:00
     Deliver:   local
     Script:    phase2d_sam_monitor.py
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-04T09:00:10.215547-06:00  error: Script exited with code 1
+    Last run:  2026-12-05T09:00:10.440772-06:00  error: Script exited with code 1
 stdout:
-{"status": "FAILED", "error_type": "RefreshError", "next_action": "Review protected Phase 2D monitor state"}  (53 failures in a row)
-    Dispatch:  on time (scheduled 2026-12-04T09:00:00-06:00)
-    Execution: failed  f00147f1fdac40eb98271c684906986c
-    ⚠ Last failure at 2026-12-04T09:00:10.215547-06:00: Script exited with code 1
+{"status": "FAILED", "error_type": "RefreshError", "next_action": "Review protected Phase 2D monitor state"}  (54 failures in a row)
+    Dispatch:  on time (scheduled 2026-12-05T09:00:00-06:00)
+    Execution: failed  7ea5caf66ed2429bbcdc797fed2efb40
+    ⚠ Last failure at 2026-12-05T09:00:10.440772-06:00: Script exited with code 1
 
   0458975aebd3 [paused]
     Name:      Phase 2E Employee Intake Poller
