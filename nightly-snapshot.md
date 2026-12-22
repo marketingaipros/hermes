@@ -1,4 +1,4 @@
-# Hermes Nightly State — 2026-12-21 18:30 UTC
+# Hermes Nightly State — 2026-12-22 14:00 UTC
 
 ## Version
 Hermes Agent v0.22.3+22552.ga6d60ed (2026.9.24) · stable · local a6d60eda2aa6
@@ -12,10 +12,12 @@ Update available — run 'hermes update'
 - Count: 172
 
 ## Sessions
-- Count: 413
+- Count: 415
 
 ## Config (secrets redacted)
-model: gpt-5.5
+model:
+  default: gpt-6.1-sol
+  provider: openai-codex
 fallback_providers: []
 credential_pool_strategies:
   openrouter: fill_first
@@ -981,71 +983,52 @@ system_prompt: >-
 
 ## System
 ```
-/dev/loop2       99G   55G   40G  59% /
+/dev/loop2       99G   55G   39G  59% /
                total        used        free      shared  buff/cache   available
-Mem:            11Gi       2.7Gi       3.5Gi        19Mi       5.6Gi       9.0Gi
+Mem:            11Gi       4.6Gi       6.3Gi        21Mi       869Mi       7.1Gi
 ```
 
 ## Cron Jobs
 
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                         Scheduled Jobs (profile: default)               │
+│                         Scheduled Jobs (profile: main_agent)            │
 └─────────────────────────────────────────────────────────────────────────┘
 
-  da88db09c058 [active]
-    Name:      Nightly Hermes Research Sync
-    Schedule:  0 8 * * *
-    Repeat:    ∞
-    Next run:  2026-12-22T08:00:00-06:00
-    Deliver:   local
-    Script:    nightly-sync.sh
-    Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-06T08:00:27.458888-06:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-07T08:00:00-06:00, ran 2026-12-21T12:30:14.794756-06:00 (14d 4h late)
-    Execution: running  200765a82b974d3b973140a140a7d0ad
-
-  77e7ff41d6d7 [active]
-    Name:      Daily Briefing Report
-    Schedule:  0 12 * * *
-    Repeat:    ∞
-    Next run:  2026-12-22T12:00:00-06:00
-    Deliver:   telegram:922739544
-    Script:    daily-report.sh
-    Last run:  2026-12-06T12:00:21.707513-06:00  error: RuntimeError: HTTP 401: User not found.  (68 failures in a row)
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-07T12:00:00-06:00, ran 2026-12-21T12:30:14.794756-06:00 (14d late)
-    Execution: running  0b1d892d5100470fb655813534814aff
-    ⚠ Last failure at 2026-12-06T12:00:21.707513-06:00: RuntimeError: HTTP 401: User not found.
-
-  e441804c0f18 [active]
-    Name:      Wiki Daily Regeneration
-    Schedule:  0 6 * * *
-    Repeat:    ∞
-    Next run:  2026-12-22T06:00:00-06:00
-    Deliver:   local
-    Last run:  2026-12-06T06:00:18.583567-06:00  error: RuntimeError: HTTP 401: User not found.  (69 failures in a row)
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-07T06:00:00-06:00, ran 2026-12-21T12:30:14.794756-06:00 (14d 6h late)
-    Execution: running  f1934e2ea99e42d5b018f7e0a8b47b74
-    ⚠ Last failure at 2026-12-06T06:00:18.583567-06:00: RuntimeError: HTTP 401: User not found.
-
-  c1df09012b9c [active]
-    Name:      Wiki Server Watchdog
+  2494add54234 [active]
+    Name:      Founder Approval Alerts
     Schedule:  */5 * * * *
     Repeat:    ∞
-    Next run:  2026-12-21T12:35:00-06:00
-    Deliver:   local
-    Script:    wiki-watchdog.sh
+    Next run:  2026-12-22T08:05:00-06:00
+    Deliver:   discord:1519226206128439326
+    Script:    founder-approval-notify.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-06T23:50:14.140366-06:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-06T23:55:00-06:00, ran 2026-12-21T12:30:14.794756-06:00 (14d 12h late)
-    Execution: running  9b91465cd44446b79a776cf56c14f0a7
+    Last run:  2026-12-22T08:00:21.586780-06:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T08:00:00-06:00)
+    Execution: completed  582f79f1438c4fa69ee8101f30740117
 
-  74cc581c0903 [paused]
-    Name:      Email Triage Agent
-    Schedule:  30 * * *
+  e6aea6df5792 [active]
+    Name:      Production SAM.gov → Base44 Phase 1 Intake
+    Schedule:  0 9 * * *
     Repeat:    ∞
-    Next run:  2026-05-25T23:30:00+00:00
-    Deliver:   telegram:922739544
-    Skills:    himalaya
-    Script:    email-fetch.sh
-    Last run:  2026-05-25T22:30:15.497140+00:00  error: RuntimeError: HTTP 429: Provider returned error
+    Next run:  2026-12-22T09:00:00-06:00
+    Deliver:   local
+    Script:    phase2d_sam_monitor.py
+    Mode:      no-agent (script stdout delivered directly)
+    Last run:  2026-12-21T12:30:24.252924-06:00  error: Script exited with code 1
+stdout:
+{"status": "FAILED", "error_type": "RefreshError", "next_action": "Review protected Phase 2D monitor state"}  (56 failures in a row)
+    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-07T09:00:00-06:00, ran 2026-12-21T12:30:16.549456-06:00 (14d 3h late)
+    Execution: failed  0635490be28e4b8f90e22d83b382a240
+    ⚠ Last failure at 2026-12-21T12:30:24.252924-06:00: Script exited with code 1
+
+  0458975aebd3 [paused]
+    Name:      Phase 2E Employee Intake Poller
+    Schedule:  every 60m
+    Repeat:    ∞
+    Next run:  2026-10-04T13:10:19.784120-05:00
+    Deliver:   local
+    Script:    phase2e_employee_sheet_poller.py
+    Mode:      no-agent (script stdout delivered directly)
+    Last run:  2026-10-04T12:10:19.784120-05:00  ok
+    Dispatch:  on time (scheduled 2026-10-04T12:09:20.231393-05:00)
 
