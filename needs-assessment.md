@@ -1,141 +1,74 @@
-# Needs Assessment — What Hermes Needs
+# Hermes Needs Assessment
 
-> Generated: 2026-06-02 | Hermes v0.13.0 | Ubuntu 24.04 LTS
-> Last reviewed: 2026-07-12 17:01 UTC (daily cron)
+Reviewed: 2026-12-22, noon America/Chicago (18:00 UTC).
+Scope: general Hermes host/default-profile audit. No SentinelTech operational systems or protected transcripts queried. No production settings, services, or schedules changed.
 
-## 🔴 Critical Gaps
+## Changes against the previous nightly snapshot
 
-### 1. Hermes Update Backlog Regressed Again
+Compared `6ba95a2:nightly-snapshot.md` (2026-12-21 18:30 UTC) with `76af0c5:nightly-snapshot.md` (2026-12-22 14:00 UTC), then checked live state.
 
-**Status:** 🔴 Hermes is still `v0.17.0 (2026.6.19)` and now reports **2,874 commits behind** from the live CLI check. The 2026-07-12 nightly snapshot recorded **2,825 commits behind**, while yesterday's daily audit recorded **2,787 commits behind**. Upstream drift is still increasing.
+- Default model changed from scalar `gpt-5.5` to explicit `openai-codex / gpt-6.1-sol`; live default config matches today's snapshot.
+- Hermes version unchanged: v0.22.3+22552.ga6d60ed, local a6d60eda2aa6. CLI still reports an update available; no numeric upstream backlog verified.
+- Snapshot sessions increased from 413 to 415; snapshot skills remained 172. These are snapshot-source counts, not default database totals.
+- Snapshot disk utilization stayed 59%; available disk rounded from 40G to 39G. Snapshot available RAM decreased from 9.0Gi to 7.1Gi; live memory remains adequate.
+- Snapshot cron section changed from `default` to `main_agent`, creating a scope mismatch. Its absence of default jobs does not mean those jobs were deleted. Live `/root/.hermes/cron/jobs.json` confirms default jobs exist.
 
-**Why it matters:** The local install is materially behind upstream and may be missing fixes/features. Do not run `hermes update` from cron because approval mode denies interactive maintenance work; schedule an interactive maintenance window.
+## New or newly verified gaps
 
-## 🟡 Important Gaps
+### 1. Daily briefing authentication failures need follow-through
 
-### 2. Dashboard / Workspace Availability Drift
+Default job `77e7ff41d6d7` last completed on December 21 with `HTTP 401: User not found`; metadata records a 69-failure streak. Today's run is executing successfully through tools, but final scheduler status and Telegram delivery cannot be verified from within the still-running job. Do not describe the job as fully recovered yet.
 
-**Status:** ⚠️ Gateway, workspace, and wiki are healthy; dashboard still needs attention:
-- Gateway `127.0.0.1:8642`: ✅ active, `/health` HTTP 200 in 0.019s.
-- Wiki `127.0.0.1:9090`: ✅ HTTP 200 in 0.002s.
-- Workspace `127.0.0.1:4000`: ✅ HTTP 200 in 0.194s.
-- Dashboard `127.0.0.1:9119`: ❌ not listening.
+### 2. Reporting definitions and freshness need cleanup
 
-**Need:** Restart/check dashboard when UI access is needed.
+The two audit documents were last reviewed July 12 and contained stale version, hostname, kernel, disk-capacity, and model claims. This review replaces those claims with live evidence.
 
-### 3. Gateway / Integration Warnings Need Verification
+- Default `state.db` at collection: 359 sessions / 7,655 messages; counts can increase during this run.
+- Default local skills tree: 178 `SKILL.md` files.
+- Today's nightly snapshot: 415 sessions / 172 skills.
+- Today's wiki generator: 222 sessions / 13,801 messages / 17 topics.
 
-**Status:** ✅ `hermes-gateway` is active and current-day `journalctl -p warning..alert` showed **no warning entries**.
+These sources use different inventories; do not subtract them to claim growth or data loss. Fix snapshot profile attribution and document each counter's source before trend analysis. The old `action-plan.md` also has unchecked initial push/cron setup entries despite those functions now demonstrably operating; it is historical, not a trustworthy current backlog.
 
-**Need:** Verify Discord and Wazuh MCP only if those integrations are needed. Route any Wazuh operational troubleshooting to the SentinelTech read-only analyst profile; do not mix protected SentinelTech data into general business reporting.
+### 3. Dashboard remains unavailable; workspace had a transient timeout
 
-### 4. Display / Background Noise Setting Still Open
+- Gateway health on 8642, wiki on 9090, and Honcho health on 8000 returned HTTP 200.
+- Workspace on 4000 timed out on the initial 8-second probe, then returned HTTP 200 in 0.064 seconds on retry. Investigate only if this recurs; it is not confirmed down.
+- Dashboard on 9119 refused connection. Bridge port 19119 is listening, but that does not establish a healthy dashboard backend.
 
-**Status:** ⚠️ Founder-approved noise reduction still appears unapplied in config:
-- `display.tool_progress: all`
-- `display.background_process_notifications: all`
+### 4. Uncommitted work remains in other repositories
 
-**Need:** Apply with the supported config path during an interactive/admin-safe window:
-- `hermes config set display.tool_progress off`
-- `hermes config set display.background_process_notifications error`
+- `/root/hermes-workspace`: modified/untracked operations-chat, profile/test, generated and backup files; local tracking ref reports 18 commits behind origin/main.
+- `/root/honcho`: modified lockfile and untracked bootstrap/service/test/backups.
+- `/root/ECC`: modified `yarn.lock`, newly noted compared with the July audit.
 
-### 5. Metric Consistency: Sessions / Skills
+No changes made to these repositories. Tracking-ref divergence was not refreshed from those remotes.
 
-**Status:** ⚠️ Count sources still disagree:
-- Nightly snapshot: **276 sessions / 101 skills**.
-- Direct default `state.db`: **219 sessions / 7,320 messages**.
-- Direct local skills scan: **109 `SKILL.md` files**.
-- Profile skills scan: **1,727 profile `SKILL.md` files**.
-- Memory wiki output still verified at **26,523 bytes**, but the file timestamp remains 2026-07-10 even though a wiki cron session existed today.
+### 5. Notion is reachable, but the task picture is stale
 
-**Need:** Confirm whether nightly snapshot counts all profiles, JSON sessions, or a different store while direct checks count only the active default profile. Until then, session/skill trend numbers are not apples-to-apples.
+Paginated search returned 2,134 visible objects and no visible pages edited today (America/Chicago day starts 06:00 UTC). Direct database queries confirm:
 
-### 6. STT Verification
+- Projects Database: `Sales Team Agents` and `YouTube Upload Automation` remain In Progress, both last edited March 24, 2026.
+- Task List: `(untitled)` is To Do and `Take Fig on a walk` is In progress, both last edited October 27, 2023.
+- Search and direct database results differ for some legacy objects; use database-query results for its active task list, not search alone.
 
-**Status:** ⚠️ Config still shows local STT enabled (`provider: local`, `model: base`) and ffmpeg is present, but end-to-end voice note → transcript → agent delivery remains unverified.
+These labels do not establish present-day activity or completion. Route current business priorities/ownership to `main_agent`; no task statuses were changed.
 
-### 7. Session Retention / Pruning
+## Improvements and healthy areas
 
-**Status:** ⚠️ `sessions.auto_prune: false`; retention_days is configured but pruning is not automatic. Direct default DB count is now **219 sessions**.
+- Wiki regeneration recovered today: default job metadata says `ok`, transcript reports 222 sessions / 13,801 messages / 17 topics, and `site/index.html` is nonempty at 26,525 bytes with today's 12:00:30 UTC mtime. Yesterday's authentication failure is historical, not today's result.
+- Nightly research sync succeeded at 08:00 CST and committed `76af0c5`; watchdog also reports `ok` today.
+- Host has no failed systemd units; gateway and Tailscale are active. Gateway warning-priority journal check since local midnight returned no entries.
+- Background notifications are now `concise`, improved from July's `all`; tool progress remains `all`. No display settings changed in this audit.
+- Disk: 59% used, 39G available. RAM: 7,338 MiB available at collection. Swap: 449 MiB used. No resource emergency observed.
 
-### 8. Open Repo State Outside Hermes Research
+## Carry-forward items (not newly completed)
 
-**Status:** ⚠️ Two non-`hermes-research` repos still have uncommitted work:
-- `/root/hermes-workspace`: operations direct chat/profile files, generated route tree changes, backups, and tests. Repo is also **18 commits behind** origin/main.
-- `/root/honcho`: `uv.lock`, bootstrap scripts, service files, compose backups, and tests.
+- Interactive, Founder-approved Hermes update assessment; do not update/restart production from this cron.
+- Diagnose missing dashboard backend if dashboard access is required.
+- Review other repositories' uncommitted work and workspace divergence without overwriting it.
+- Session auto-pruning remains disabled despite 90-day retention config; agree retention before any destructive cleanup.
+- STT remains configured for local `base`; end-to-end voice-note delivery was not tested today.
+- Refresh Notion statuses and reconcile the real active task source with `main_agent`.
 
-**Need:** Review and either commit, stash, or remove stale test/bootstrap files. This audit intentionally did not modify those repos.
-
-### 9. Notion Task Visibility
-
-**Status:** ⚠️ Notion API works via curl; `ntn` CLI is still not installed. No pages were edited on 2026-07-12 UTC in the visible Notion scope. Recent visible pages include `Brain Dump` (2026-07-11) and `New LinkedIN App` (2026-07-10).
-
-Visible open/active task context:
-- Projects Database: `Sales Team Agents` = In Progress, `YouTube Upload Automation` = In Progress, both last edited 2026-03-24.
-- Task List: `(untitled)` = To Do and `Take Fig on a walk` = In progress, both last edited 2023-10-27.
-- The visible Projects Database also contains recent pages like `New LinkedIN App`, `Healthcare SMB Security Market Report`, `Target Market`, `Wazuh Vs Crowdstrike`, and `Brain Dump`, but most have no visible status value.
-
-**Need:** Share/maintain the real active task database with the Notion integration if daily reports should track open tasks reliably.
-
-### 10. Business Strategy / Founder Plate Needs Routing
-
-**Status:** 🟡 From the latest Founder session activity, the active plate still includes social posting process, AI agent blueprint, product explainer videos, Wazuh/sandbox threat-replay ideas, Copilot app with Ashley, Gordon niche/video, Cynthia app packaging, dental society/newspaper promotion, Social Dance app for picnic, sister website automation, flyer-points app idea, and asking Hermes to review what it can do autonomously.
-
-**Need:** Route prioritization and ownership to `main_agent`; route sales/channel items to `cro_revenue_director`; route prospect/account research to `prospect_researcher`; route Wazuh/security operational analysis only to `sentineltech-readonly-analyst`.
-
-## 🟢 Improvements / Healthy Areas
-
-### 11. Nightly Research Sync Healthy
-
-**Status:** ✅ Nightly Hermes Research Sync ran and committed `f502ecc` (`nightly: state snapshot 2026-07-12 13:00 UTC`).
-
-### 12. Core System Health
-
-**Status:** ✅ Base system resources remain healthy.
-- Disk: 25G used / 49G total (54%)
-- RAM: 5.2Gi used / 11Gi total, 6.5Gi available
-- Swap: 1.7Gi used / 8.0Gi total
-- Load: 1.80 / 1.56 / 1.53
-- Uptime: 6 days, 23 hours
-- Failed systemd units: none
-
-## Summary of Current State
-
-```text
-Hermes: v0.17.0 (2026.6.19)
-Provider: openai-codex / gpt-5.5 in default config
-Update backlog: 🔴 2,874 commits behind live; 2,825 in nightly snapshot
-STT: ⚠️ configured, end-to-end smoke test still pending
-TTS: ✅ Edge TTS configured
-Memory: ✅ Honcho provider configured
-Skills: ⚠️ 109 direct SKILL.md files vs 101 nightly snapshot count
-Profile skills: 1,727 SKILL.md files across profiles
-Sessions: ⚠️ 219 direct default state.db sessions vs 276 nightly snapshot count
-Messages: 7,320 in default state.db
-Wiki: ⚠️ index verified at 26,523 bytes, but mtime still 2026-07-10
-Cron: ✅ founder approval alert job present; daily jobs running by session history
-Gateway: ✅ active; no warning+ logs today
-Dashboard: ⚠️ not listening on 9119
-Workspace: ✅ port 4000 HTTP 200; repo behind origin/main by 18 commits
-Systemd failed units: ✅ none
-Disk: ✅ 54% used
-RAM: ✅ 6.5Gi available
-Load: ✅ moderate at 1.80 / 1.56 / 1.53
-Uptime: ✅ 6d 23h
-Notion: ⚠️ API works; no visible pages edited today; active task visibility limited/stale
-```
-
-## Action Items
-
-1. **HIGH** — Schedule an interactive Hermes update maintenance window; live backlog is now 2,874 commits behind.
-2. **HIGH** — Send the Founder plate list to `main_agent` for prioritization, owner assignment, and autonomous-vs-human split.
-3. Restart/check dashboard on `127.0.0.1:9119` if UI access is needed.
-4. Apply the Founder-approved low-noise display settings with `hermes config set` during an interactive/admin-safe window.
-5. Review `/root/hermes-workspace` uncommitted operations-direct work and reconcile its 18-commit lag behind origin/main.
-6. Review `/root/honcho` uncommitted bootstrap/service/test files and decide whether to commit, stash, or remove them.
-7. Normalize session/skill counting in nightly snapshot vs direct audit/wiki generator so trends are reliable.
-8. Enable session pruning or create a weekly prune job after confirming retention policy.
-9. Run STT smoke test: Telegram voice note → local transcription → agent receives transcript.
-10. Share/maintain the real active Notion task database with the integration if daily reports should include trustworthy task status.
-11. Verify why wiki index mtime is still 2026-07-10 despite today's wiki cron session.
-12. Route dental society/newspaper and association partnership ideas to `cro_revenue_director` before external outreach or pricing/discount commitments.
+Historical July business ideas are not automatically promoted to today's unfinished work without newer evidence.
