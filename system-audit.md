@@ -1,98 +1,97 @@
 # System Audit
 
-Captured: 2026-12-22, approximately 12:00–12:05 CST (18:00–18:05 UTC).
-Method: live read-only host checks, default config/database/cron inspection, git history, session transcripts, and Notion API reads. This report updates documentation only.
+Captured: 2026-12-23, approximately 12:00–12:05 CST (18:00–18:05 UTC).
+Method: live host checks, default config/database/cron inspection, git history, non-protected session transcripts, Notion API reads, and GitHub issues API. Documentation-only repository changes; no production changes.
 
 ## Host and resources
 
-- Hostname: `ai-hub-hermes` (not the historical `app-coolify`).
-- Kernel: Linux `6.8.12-41-pve`; `nproc`: 6 available processors.
-- Uptime at 18:01 UTC: 23 hours 39 minutes.
-- Load averages: 1.04 / 0.96 / 0.89.
-- Root filesystem `/dev/loop2`: 99G total, 55G used, 39G available, 59% utilization (`df -h`; rounded values).
-- RAM (`free -m`): 11,963 MiB total; 4,624 MiB used; 7,338 MiB available.
-- Swap: 8,191 MiB total; 449 MiB used.
+- Host: `ai-hub-hermes`; Linux `6.8.12-41-pve`; 6 available processors (`nproc`).
+- Uptime at 18:03 UTC: 1 day 23 hours 41 minutes.
+- Load: 0.91 / 0.77 / 0.64.
+- Root `/dev/loop2`: 99G total, 55G used, 39G available; 59% used (`df -h`, rounded).
+- RAM (`free -m`): 11,963 MiB total, 4,984 MiB used, 6,978 MiB available.
+- Swap: 8,191 MiB total, 441 MiB used.
 - Failed systemd units: 0.
+- Compared with yesterday: disk unchanged; available RAM 7,338 → 6,978 MiB; swap used 449 → 441 MiB. These are point-in-time readings, not a memory-leak diagnosis.
 
-## Hermes runtime and configuration
+## Hermes runtime/configuration
 
-- CLI: `hermes --version`.
-- Version: `v0.22.3+22552.ga6d60ed (2026.9.24)`, stable, local `a6d60eda2aa6`.
-- Install directory: `/usr/local/lib/hermes-agent`; git install.
-- CLI-reported Python: 3.14.9; OpenAI SDK: 2.54.0.
-- CLI reports an update available; exact upstream lag not measured. No update performed.
-- Current process `HERMES_HOME`: `/root/.hermes`; `HERMES_PROFILE` unset; cron session records identify default profile.
-- Default model: `gpt-6.1-sol`; provider: `openai-codex`.
-- Memory provider: Honcho; user profile enabled.
-- Display: tool progress `all`; background notifications `concise`.
-- Session auto-prune: false; configured retention: 90 days.
-- STT: enabled, local `base`; end-to-end test not performed.
-- No credentials copied into this report.
+- `hermes --version`: `v0.22.3+22552.ga6d60ed (2026.9.24)`, stable, local `a6d60eda2aa6`.
+- Git install: `/usr/local/lib/hermes-agent`, clean detached HEAD; Python 3.14.9, OpenAI SDK 2.54.0.
+- CLI reports update available; upstream backlog not quantified and update not performed.
+- Default model: `gpt-6.1-sol`; provider: `openai-codex`, unchanged.
+- Memory: Honcho, enabled; user profile enabled; memory-write approval enabled.
+- Session auto-prune false; retention_days 90; no cleanup performed.
+- STT enabled, local `base`; no end-to-end voice test.
+- Credentials were used only for permitted authenticated reads and not copied into committed artifacts.
 
-## Service and HTTP checks
+## Services/endpoints
 
-- `hermes-gateway`: active; `http://127.0.0.1:8642/health` HTTP 200.
-- `tailscaled`: active.
-- Wiki: port 9090 HTTP 200.
-- Honcho: port 8000 `/health` HTTP 200; server and deriver services running.
-- Workspace: service running and port 4000 listening. First HTTP probe timed out after 8 seconds; retry returned HTTP 200 in 0.064143 seconds.
-- Dashboard: port 9119 connection refused and no listener observed. Bridge service running and 19119 listening; backend availability remains unresolved.
-- Gateway warning-priority journal query since 2026-12-22 06:00 UTC: no entries.
-- No service restart or production configuration changes made.
+- Gateway active; port 8642 `/health`: HTTP 200.
+- Tailscale active.
+- Wiki 9090: HTTP 200.
+- Honcho 8000 `/health`: HTTP 200; server/deriver services running.
+- Workspace 4000: HTTP 200 on first probe; no repeat of yesterday's timeout during this check.
+- Dashboard 9119: connection refused; no listener. UI bridge service and 19119 listener are present, not proof of backend health.
+- Gateway warning-priority journal since December 23 06:00 UTC: no entries.
+- No services restarted or configuration changed.
 
-## Counter definitions and wiki artifact
+## Counters and wiki artifact
 
-- Direct default `/root/.hermes/state.db`: 359 session rows and 7,655 message rows at collection, read-only query. The active run can add rows afterward.
-- Direct default skills filesystem: 178 `SKILL.md` files under `/root/.hermes/skills`.
-- Nightly snapshot source: 415 sessions / 172 skills; prior snapshot: 413 / 172. Scope is not yet reconciled with direct counts.
-- Wiki generation transcript today: 222 sessions / 13,801 messages / 17 topics.
-- Independently checked wiki output: `/root/hermes-wiki/site/index.html`, 26,525 bytes, modified 2026-12-22 12:00:30 UTC (06:00:30 CST).
-- Different counters must not be treated as equivalent inventories.
+- Default `/root/.hermes/state.db`, read-only query at 18:03 UTC: 361 sessions / 7,716 messages; current run can add messages afterward.
+- Default `/root/.hermes/skills`: 178 `SKILL.md` files.
+- Nightly snapshot source: 415 sessions / 172 skills, both unchanged from previous nightly snapshot.
+- Today's wiki transcript reports 222 sessions / 13,801 messages / 17 topics, unchanged from yesterday.
+- `/root/hermes-wiki/site/index.html`: 26,525 bytes; mtime December 23 12:00:29 UTC (06:00:29 CST).
+- Generation and nonempty output are verified; cross-profile data coverage is not. These counters have different source definitions and must not be subtracted interchangeably.
 
-## Default-profile schedules (read directly, not from mixed-profile snapshot)
+## Default-profile cron state
 
-- Nightly research sync `da88db09c058`: last run today 08:00 CST, `ok`, failure streak 0.
-- Wiki regeneration `e441804c0f18`: last run today 06:00 CST, `ok`, failure streak 0; prior recorded authentication failure was yesterday.
-- Wiki watchdog `c1df09012b9c`: last run today noon CST, `ok`, failure streak 0. A historical timeout is still retained in metadata and is not the latest status.
-- Daily briefing `77e7ff41d6d7`: current run in progress; previous completed run December 21 12:31 CST failed with `HTTP 401: User not found`; recorded failure streak 69. Current terminal status and automated delivery remain unverified until this run finishes.
-- Email triage `74cc581c0903`: paused since May 25; not counted as an active failed job today.
+Read `/root/.hermes/cron/jobs.json`, not the mixed-profile nightly cron section:
+
+- Research sync `da88db09c058`: December 23 08:00:30 CST, `ok`, failure streak 0.
+- Wiki regeneration `e441804c0f18`: December 23 06:00:42 CST, `ok`, failure streak 0.
+- Wiki watchdog `c1df09012b9c`: December 23 12:00:18 CST, `ok`, failure streak 0.
+- Briefing `77e7ff41d6d7`: previous completed run December 22 12:05:10 CST, `ok`, failure streak 0, `last_error=null`, `last_delivery_error=null`. This confirms recovery from the prior authentication failure at the scheduler level. Today's run remains in progress; actual Telegram receipt is not independently established.
+- Email triage `74cc581c0903`: paused since May 25; its old failure is not today's active service issue.
+- Retained `last_failure` fields are history and do not override newer successful results.
 - No schedules created or changed.
 
-## Snapshot comparison
+## Nightly snapshot comparison
 
-Compared current nightly commit `76af0c5` against predecessor `6ba95a2`:
+Compared `76af0c5:nightly-snapshot.md` (December 22 14:00 UTC) with `eec7b7c:nightly-snapshot.md` (December 23 14:00 UTC):
 
-- Model migrated from `gpt-5.5` scalar to explicit `gpt-6.1-sol` / `openai-codex` mapping.
-- Version unchanged; snapshot sessions 413 → 415, skills unchanged at 172.
-- Disk stayed 59%; rounded available RAM went from 9.0Gi to 7.1Gi.
-- Cron section switched profile label from default to main_agent. Therefore snapshot cron lists cannot be used as an unqualified default-profile trend.
-- Both needs-assessment and system-audit had been stale since July 12; this audit replaces outdated host/version/resource assertions.
+- Version, model, snapshot session/skill counts, and disk utilization unchanged.
+- Snapshot available RAM: 7.1Gi → 6.8Gi.
+- Cron rows advanced timestamps; section remains attributed to `main_agent`, not default. Cross-profile operational details were not used as general default-profile findings or investigated further.
+- Needs-assessment now records confirmed briefing recovery rather than carrying forward yesterday's 69-failure streak as current.
 
-## Repositories and today's work
+## Repositories, sessions, and issues
 
-Day boundary: 2026-12-22 00:00 CST = 06:00 UTC. Git discovery checked repositories under `/root`, excluding dependency/cache internals from the meaningful work inventory; it does not establish activity on other machines.
+Day boundary: December 23 00:00 CST = 06:00 UTC. Discovery covered meaningful repositories under `/root` and `/opt` plus the installed Hermes repository. Dependency/cache internals and protected Sentinel operational repositories were excluded from work-content inspection.
 
-- `/root/hermes-research`: today's pre-audit commit `76af0c5`, `nightly: state snapshot 2026-12-22 14:00 UTC`; main tracking origin/main was clean before this audit.
-- `/root/hermes-workspace`: no commits today; dirty operations-chat/profile/test/generated/backup work; 18 behind local origin/main tracking ref, not freshly fetched.
-- `/root/honcho`: no commits today; dirty lockfile and untracked bootstrap/service/test/backups.
+- `/root/hermes-research`: pre-audit commit `eec7b7c`, nightly snapshot at 08:00 CST; main clean and aligned with local origin/main before audit.
+- `/root/hermes-workspace`: no commits today; unchanged dirty operations-chat/profile/test/generated/backup files; 18 behind existing origin/main tracking ref.
+- `/root/honcho`: no commits today; modified `uv.lock` plus untracked bootstrap/service/test/backups.
 - `/root/ECC`: no commits today; modified `yarn.lock`.
-- No additional task commits found in the other discovered repositories. Protected SentinelTech operational contents were not inspected.
-- Default and non-Sentinel profile session databases were checked for messages today. Default transcript confirms wiki regeneration; no other completed conversational tasks found today outside this briefing. Today's audit is the other current activity.
-- The documentation commit for this audit is created after these checks; its final hash and push verification are reported in the briefing.
+- `/usr/local/lib/hermes-agent`: no commits today; clean detached HEAD. Upstream branch divergence not applicable.
+- Other repositories' remotes not refreshed; no unrelated changes committed.
+- Default and non-protected profile session databases checked for messages since local midnight: wiki regeneration is the only completed conversational task found outside this current audit.
+- GitHub issues API for `marketingaipros/hermes`: HTTP 200, zero open issues, no further page. `gh` CLI was unavailable, so the live API was used instead. Other repositories' remote issue trackers were not checked.
+- This audit's commit/push is performed after collection; final hash and remote verification are reported in the briefing.
 
 ## Notion
 
-- Direct API authenticated successfully using an existing local credential; hosted connector setup was not available and was not changed.
-- Fully paginated search: 2,134 visible objects; no visible page edited today.
-- Direct Projects Database query: 8 rows; `Sales Team Agents` and `YouTube Upload Automation` marked In Progress, last edited March 24, 2026.
-- Direct Task List query: 2 rows; `(untitled)` To Do and `Take Fig on a walk` In progress, last edited October 27, 2023.
-- Search exposed some legacy objects absent from direct Task List query; direct database results determine the task list reported here.
-- Stale statuses are not evidence that these projects are currently being worked on. No Notion writes made.
+- Hosted connector not connected; existing environment credential enabled direct read-only API access. No connection or authorization changed.
+- Fully paginated workspace search: 2,134 visible objects, no pages edited today.
+- Task List direct query: 2 rows; `(untitled)` To Do and `Take Fig on a walk` In progress, edited October 27, 2023.
+- Projects database direct query: 8 rows, no further page. `Sales Team Agents` and `YouTube Upload Automation` In Progress, edited March 24, 2026 (API UTC date).
+- Known Projects database ID queried directly after title-based search matching did not locate it; task membership is not inferred from search alone.
+- Stale labels are not evidence of present-day work. No Notion records modified; current business priorities belong with `main_agent`.
 
-## Remaining checks / limitations
+## Limitations and follow-up
 
-- Current cron completion/delivery cannot be verified before the response is finalized.
-- Dashboard backend unavailable; workspace transient timeout recovered on retry.
-- Update available, retention automation disabled, STT end-to-end untested, dirty repositories unresolved.
-- Active business-task truth needs reconciliation with `main_agent`; no old brainstorming items asserted as newly active.
-- No protected operational analysis, purchases, external messages, or production changes performed.
+- Dashboard remains unavailable; update assessment, dirty-repo reconciliation, inventory/source alignment, retention approval and voice-note testing remain open.
+- No protected Sentinel operational analysis or production fixes performed.
+- Skill retrieval lessons were submitted but staged by the approval gate; they are not yet installed.
+- Current report's final scheduler completion and delivery are only checkable after this run finishes.
