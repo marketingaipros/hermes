@@ -1,33 +1,34 @@
 # Hermes Needs Assessment
 
-Reviewed: December 28, 2026, noon America/Chicago (18:00 UTC onward).
+Reviewed: December 29, 2026, noon America/Chicago (18:00 UTC onward).
 Scope: default-profile/general-host audit; documentation-only changes. Protected operational content excluded. No production, schedule, or Notion changes.
 
 ## Changes since previous check
 
-Compared yesterday's audit and general sections of `a7bec1d:nightly-snapshot.md` (December 27 14:00 UTC) with `6765a23:nightly-snapshot.md` (December 28 14:00 UTC), plus live state.
+Compared December 28 assessment and `6765a23:nightly-snapshot.md` (December 28 14:00 UTC) against `e6e8883:nightly-snapshot.md` (December 29 14:00 UTC), plus live general-runtime checks.
 
-- No newly verified general-runtime regression or new feature delivery. Version/model/configuration and snapshot inventory unchanged; snapshot cache increased from 937 MiB to 949 MiB.
-- Wiki rebuilt at 06:00 CST and nightly research snapshot committed at 08:00 CST. Today's completed wiki transcript confirms 222 sessions / 13,801 messages / 17 topics and a verified nonempty artifact.
-- Gateway, wiki, Honcho and Workspace returned HTTP 200. Dashboard port 9119 still refuses connections. Gateway and Tailscale active; zero failed systemd units; no gateway warning-priority entries since local midnight.
-- Disk unchanged: 59% used, 39G available. Initial RAM available 6,899 MiB versus 6,906 MiB yesterday; swap unchanged at 440 MiB used. Point-in-time samples do not establish a trend.
-- Default database collection: 371 sessions / 7,941 messages versus yesterday's 369 / 7,888. Audit activity contributes; counts are not completed-work evidence.
+- No newly verified general-runtime regression or feature delivery. Snapshot version, model/provider, configuration, inventory and disk unchanged. Snapshot cache decreased from 949 MiB to 923 MiB; this alone is not a health improvement.
+- Wiki regenerated at 06:00 CST: transcript confirms 222 sessions / 13,801 messages / 17 topics; nonempty 26,525-byte index verified. Nightly research snapshot committed at 08:00 CST.
+- Gateway, wiki, Honcho and Workspace returned HTTP 200. Dashboard port 9119 still refuses connections. Zero failed systemd units; gateway warning-priority journal since local midnight empty.
+- Disk remains 59% used / 39G available. RAM available sampled at 6,874 MiB versus yesterday's 6,899 MiB; swap unchanged at 440 MiB. Point-in-time samples do not establish a trend.
+- Default database at initial collection: 373 sessions / 7,984 messages versus yesterday's 371 / 7,941. Audit activity contributes; counters are not completed-work evidence.
 - Fully paginated Notion search: 2,134 visible objects, none edited today. Hosted connector still expired; existing authorized API credential supports read-only fallback.
+- Research repository GitHub issues endpoint returned an empty array: no open issues at query time. Other repository issue trackers not checked.
 
 ## Open gaps
 
 ### Dashboard unavailable
 
-Port 9119 remains connection-refused. No restart or repair attempted.
+Port 9119 remains connection-refused despite the UI bridge service running. No restart or repair attempted; running service state is not proof of endpoint health.
 
 ### Inventory/source mismatch
 
-- Default state.db: 371 sessions / 7,941 messages at collection.
+- Default state.db initial collection: 373 sessions / 7,984 messages.
 - Default skills tree: 178 SKILL.md files.
 - Nightly snapshot: 415 sessions / 172 skills.
 - Today's wiki: 222 sessions / 13,801 messages / 17 topics, unchanged.
 
-Fresh wiki output does not prove complete profile coverage. Align inventory definitions and generator sources; mixed-profile snapshot cron material is not default-profile health evidence.
+Fresh wiki generation does not establish complete profile coverage. Align inventory definitions and generator sources. Mixed-profile snapshot cron material is not default-profile health evidence.
 
 ### Uncommitted repository work
 
@@ -35,7 +36,7 @@ No commits today in Workspace, Honcho, ECC or installed Hermes before this audit
 
 ### Notion integration and stale task statuses
 
-Hosted connector returned CONNECTION_EXPIRED. Existing authorized environment credential used for read-only API fallback, with no authorization changes. Search fully paginated; separate database search returned 11 databases. Task/project queries returned 2 Task List rows and 8 project rows:
+Hosted connector returned CONNECTION_EXPIRED. Existing authorized environment credential used for direct read-only API fallback; no authorization changes. Fully paginated search found 2,134 objects and 11 databases. Queries returned 2 Task List rows and 8 project rows:
 
 - Sales Team Agents and YouTube Upload Automation: In Progress, last edited March 24, 2026 (API UTC date).
 - Task List: (untitled) To Do; Take Fig on a walk In progress; both last edited October 27, 2023.
@@ -44,15 +45,15 @@ These stale labels do not establish current priorities. No Notion writes. Priori
 
 ### Maintenance backlog
 
-- Founder-approved Hermes update assessment; installed snapshot still v0.22.3+22552.ga6d60ed. CLI update advertisement does not establish upstream latest.
+- Founder-approved Hermes update assessment; installed snapshot remains v0.22.3+22552.ga6d60ed. CLI advertisement does not establish upstream latest; no update performed.
 - Retention review: snapshot auto-prune false, retention 90 days; no cleanup.
 - Local STT end-to-end voice-note testing remains unverified.
 - Email triage intentionally disabled, not today's active failure.
 - Historical action-plan initial-push/nightly-scheduling checkboxes conflict with verified automation; not current pending tasks.
-- Earlier skill proposals remain unverified; do not assume staged proposals are installed.
+- Skill proposals are not installed merely because staged. Today's reusable audit reference staged as pending 3cb75c00 under skill-write approval.
 
 ## Coverage and outcome
 
-Same-day timestamp query of default state.db found today's wiki regeneration and current audit only. General-purpose repository discovery found today's research snapshot; no other completed conversational/product work established. Other profiles and protected operational work excluded. GitHub open-issue count was not refreshed today; yesterday's zero count is not asserted as current.
+Same-day timestamp query of default state.db found today's completed wiki regeneration and current audit only. Five general-purpose repositories checked; only research had a same-day pre-audit commit. No other conversational/product delivery established within this scope. Other profiles and protected operational work excluded.
 
-All enabled default-profile jobs report last_status=ok with null last_error/last_delivery_error. Previous briefing completed December 27 at 12:05:17 CST; this run cannot certify its own completion or delivery. Material outcome: refreshed audit evidence, successful routine maintenance, persistent known gaps; no newly verified regression.
+All enabled default-profile jobs report last_status=ok and null last_error/last_delivery_error at collection. Previous briefing completed December 28 at 12:04:09 CST; this run cannot certify its own completion or Telegram receipt. Outcome: refreshed evidence, successful routine maintenance, persistent known gaps; no newly verified general-runtime regression.
